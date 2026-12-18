@@ -132,3 +132,95 @@ MongoDB stores room records using Mongoose schemas and validation.
 ---
 
 Developed for the Full Stack Development Mid Term Assessment.
+
+
+## Module 2: Customer Management
+
+### Customer Details
+
+| Field | Description |
+|---|---|
+| customerName | Customer's full name |
+| email | Unique email address |
+| phone | Contact number |
+| address | Customer's address |
+| idProofType | aadhaar, passport or driving_license |
+| createdAt | Registration date |
+
+### Customer REST API Endpoints
+
+Base URL: http://localhost:5001/api/customers
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/customers | Register a customer |
+| GET | /api/customers | Retrieve all customers |
+| GET | /api/customers/:id | Retrieve customer by ID |
+| PUT | /api/customers/:id | Update customer details |
+| DELETE | /api/customers/:id | Delete a customer |
+
+### Customer Validations
+
+- Customer name is required and must contain 2 to 100 characters.
+- Email is required, must have a valid format and must be unique.
+- Email is stored in lowercase.
+- Phone number is required and must contain 10 to 15 digits, optionally starting with +.
+- Address is required and must contain 5 to 300 characters.
+- ID proof type must be aadhaar, passport or driving_license.
+- Invalid MongoDB IDs return HTTP 400.
+- Missing customers return HTTP 404.
+- Duplicate email addresses return HTTP 409.
+- Update requests must contain at least one valid customer field.
+- Update requests run schema validations.
+- Registration date is generated automatically and cannot be changed through the API.
+- Customer listing supports pagination using page and limit parameters.
+- Actual ID proof numbers are not collected or stored by this module.
+
+
+## Module 3: Room Booking Management
+
+### Booking Details
+
+| Field | Description |
+|---|---|
+| customerId | Reference to Customer model |
+| roomId | Reference to Room model |
+| checkInDate | Customer check-in date |
+| checkOutDate | Customer check-out date |
+| numberOfGuests | Number of guests |
+| totalAmount | Calculated booking amount |
+| bookingStatus | confirmed or cancelled |
+| bookingDate | Booking creation date |
+
+### Booking REST API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/bookings | Create a room booking |
+| GET | /api/bookings | Retrieve all bookings |
+| GET | /api/bookings/:id | Retrieve booking by ID |
+| GET | /api/bookings/customer/:customerID | Retrieve bookings by customer |
+| PUT | /api/bookings/:id/cancel | Cancel a booking |
+
+### Booking Validations and Rules
+
+- Customer ID and room ID must be valid MongoDB IDs and refer to existing records.
+- Check-in and check-out dates are required and must be valid.
+- Check-out must be later than check-in.
+- Number of guests must be a positive whole number.
+- Guest count cannot exceed room capacity.
+- Rooms under maintenance cannot be booked.
+- Confirmed bookings for the same room cannot overlap.
+- Cancelled bookings do not block room availability.
+- Total amount is calculated by the server using room price multiplied by the number of nights.
+- Booking status is initially confirmed.
+- A cancelled booking cannot be cancelled again.
+- Booking date is generated automatically.
+- Booking listing supports pagination.
+- Customer and room details are populated in booking responses.
+
+### Frontend Dashboard
+
+Open http://localhost:5001/ to use the dashboard.
+
+The frontend provides room creation, customer registration, booking creation, booking listing and booking cancellation.

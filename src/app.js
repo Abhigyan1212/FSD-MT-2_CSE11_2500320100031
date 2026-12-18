@@ -1,20 +1,18 @@
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
 
 const roomRoutes = require("./routes/roomRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Home route
-app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Hotel Room Booking Management System API"
-    });
-});
+// Frontend dashboard
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -26,6 +24,8 @@ app.get("/api/health", (req, res) => {
 
 // Room management routes
 app.use("/api/rooms", roomRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 // Route not found
 app.use((req, res) => {

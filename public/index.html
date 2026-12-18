@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Hotel Management System</h1>
+            <p>Rooms · Customers · Bookings</p>
+        </div>
+        <span id="apiStatus">Checking API...</span>
+    </header>
+
+    <main>
+        <section class="stats">
+            <article><span>Total Rooms</span><strong id="roomCount">0</strong></article>
+            <article><span>Total Customers</span><strong id="customerCount">0</strong></article>
+            <article><span>Total Bookings</span><strong id="bookingCount">0</strong></article>
+        </section>
+
+        <nav>
+            <button class="tab active" data-section="rooms">Rooms</button>
+            <button class="tab" data-section="customers">Customers</button>
+            <button class="tab" data-section="bookings">Bookings</button>
+        </nav>
+
+        <section id="rooms" class="panel">
+            <h2>Room Management</h2>
+            <form id="roomForm">
+                <input name="roomNumber" placeholder="Room number" required>
+                <select name="roomType" required>
+                    <option value="">Room type</option>
+                    <option>single</option><option>double</option><option>deluxe</option>
+                </select>
+                <input name="pricePerNight" type="number" min="0.01" step="0.01" placeholder="Price per night" required>
+                <input name="capacity" type="number" min="1" placeholder="Capacity" required>
+                <input name="amenities" placeholder="Amenities (comma separated)">
+                <select name="status"><option value="available">Available</option><option value="maintenance">Maintenance</option></select>
+                <button type="submit">Add Room</button>
+            </form>
+            <div class="table-wrap"><table><thead><tr><th>Room</th><th>Type</th><th>Price/night</th><th>Capacity</th><th>Status</th></tr></thead><tbody id="roomsTable"></tbody></table></div>
+        </section>
+
+        <section id="customers" class="panel hidden">
+            <h2>Customer Management</h2>
+            <form id="customerForm">
+                <input name="customerName" placeholder="Full name" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <input name="phone" placeholder="Phone number" required>
+                <input name="address" placeholder="Address" required>
+                <select name="idProofType" required>
+                    <option value="">ID proof type</option>
+                    <option value="aadhaar">Aadhaar</option>
+                    <option value="passport">Passport</option>
+                    <option value="driving_license">Driving licence</option>
+                </select>
+                <button type="submit">Register Customer</button>
+            </form>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>ID proof</th></tr></thead><tbody id="customersTable"></tbody></table></div>
+        </section>
+
+        <section id="bookings" class="panel hidden">
+            <h2>Room Booking Management</h2>
+            <form id="bookingForm">
+                <select name="customerId" id="customerSelect" required><option value="">Select customer</option></select>
+                <select name="roomId" id="roomSelect" required><option value="">Select available room</option></select>
+                <label>Check-in<input name="checkInDate" type="date" required></label>
+                <label>Check-out<input name="checkOutDate" type="date" required></label>
+                <input name="numberOfGuests" type="number" min="1" placeholder="Number of guests" required>
+                <button type="submit">Create Booking</button>
+            </form>
+            <p class="hint">The booking amount is calculated automatically from the room price and number of nights.</p>
+            <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+        </section>
+
+        <p id="message" role="status"></p>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

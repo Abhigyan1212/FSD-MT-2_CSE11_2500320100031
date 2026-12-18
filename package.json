@@ -1,0 +1,39 @@
+
+{
+  "name": "fsd-mt-2_cse11_2500320100031",
+  "version": "1.0.0",
+  "description": "Hotel Room Booking Management System - FSD Mid Term Assessment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abhigyan1212/FSD-MT-2_CSE11_2500320100031.git"
+  },
+  "keywords": [
+    "hotel",
+    "room-booking",
+    "nodejs",
+    "express",
+    "mongodb",
+    "rest-api"
+  ],
+  "author": "Abhigyan Rai",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Abhigyan1212/FSD-MT-2_CSE11_2500320100031/issues"
+  },
+  "homepage": "https://github.com/Abhigyan1212/FSD-MT-2_CSE11_2500320100031#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
